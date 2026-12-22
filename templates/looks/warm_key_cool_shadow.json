@@ -1,0 +1,10 @@
+{
+  "name": "warm key cool shadow",
+  "working": "srgb",
+  "ops": [
+    {"op": "cdl", "slope": [1.035, 1.0, 0.96], "offset": [-0.01, 0.0, 0.012], "note": "red crosses at 0.29 and blue at 0.30: cooler below, warmer above"},
+    {"op": "contrast", "amount": 1.06, "pivot": 0.461},
+    {"op": "soft_clip", "knee": 0.9},
+    {"op": "secondary", "hue": 190, "width": 40, "softness": 20, "saturation": 1.1, "note": "holds cyan-blue pack colour"}
+  ]
+}

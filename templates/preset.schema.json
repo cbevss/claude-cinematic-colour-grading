@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grade preset read by grade_math.py",
+  "type": "object",
+  "required": ["working", "ops"],
+  "properties": {
+    "name": {"type": "string"},
+    "working": {"enum": ["linear", "srgb", "gamma24", "bt709", "acescct", "cct709"]},
+    "ops": {"type": "array", "items": {"$ref": "#/$defs/op"}}
+  },
+  "$defs": {
+    "triple": {"oneOf": [{"type": "number"}, {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}]},
+    "op": {
+      "type": "object",
+      "required": ["op"],
+      "properties": {
+        "op": {"enum": ["exposure", "white_balance", "cdl", "lgg", "contrast", "saturation", "soft_clip", "secondary"]},
+        "note": {"type": "string"},
+        "stops": {"type": "number"},
+        "gains": {"$ref": "#/$defs/triple"},
+        "slope": {"$ref": "#/$defs/triple"},
+        "offset": {"$ref": "#/$defs/triple"},
+        "power": {"$ref": "#/$defs/triple"},
+        "saturation": {"type": "number", "minimum": 0},
+        "clamp": {"type": "boolean"},
+        "lift": {"$ref": "#/$defs/triple"},
+        "gamma": {"$ref": "#/$defs/triple"},
+        "gain": {"$ref": "#/$defs/triple"},
+        "amount": {"type": "number"},
+        "pivot": {"type": "number"},
+        "value": {"type": "number", "minimum": 0},
+        "knee": {"type": "number", "minimum": 0, "exclusiveMaximum": 1},
+        "hue": {"type": "number"},
+        "width": {"type": "number"},
+        "softness": {"type": "number", "minimum": 0},
+        "sat_min": {"type": "number"},
+        "exposure": {"type": "number"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

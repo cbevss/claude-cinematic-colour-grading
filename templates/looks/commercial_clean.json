@@ -1,0 +1,9 @@
+{
+  "name": "commercial clean",
+  "working": "srgb",
+  "ops": [
+    {"op": "contrast", "amount": 1.08, "pivot": 0.461, "note": "pivot is 18 % grey in sRGB"},
+    {"op": "saturation", "value": 1.06},
+    {"op": "soft_clip", "knee": 0.9, "note": "keeps the top of the label readable; pure white lands near 98 %, so drop this op for white backgrounds"}
+  ]
+}

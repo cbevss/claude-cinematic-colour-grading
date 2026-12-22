@@ -1,0 +1,10 @@
+{
+  "name": "product film acescct",
+  "working": "acescct",
+  "ops": [
+    {"op": "exposure", "stops": 0.15},
+    {"op": "contrast", "amount": 1.12, "pivot": 0.4136, "note": "pivot is 18 % grey in ACEScct"},
+    {"op": "cdl", "slope": [1.02, 1.0, 0.975], "offset": [-0.008, 0.0, 0.01], "saturation": 1.04,
+     "note": "use ahead of a view or output transform"}
+  ]
+}
